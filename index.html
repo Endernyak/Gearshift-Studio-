@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearShift Studio — разработка цифровых продуктов</title>
+  <meta
+    name="description"
+    content="GearShift Studio — компактная студия разработки: сайты, интерфейсы, автоматизация, поддержка и запуск цифровых продуктов а также создани движков и игр."
+  />
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: #0f1420;
+      --surface-2: #151b2b;
+      --text: #e8edf7;
+      --muted: #9aa6bd;
+      --accent: #5eead4;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, rgba(94, 234, 212, 0.08), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 13, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      position: relative;
+    }
+
+    .logo {
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      padding: 96px 0 72px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(94, 234, 212, 0.08);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -0.05em;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 650;
+      border: 1px solid transparent;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #071018;
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn.ghost {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn.ghost:hover {
+      border-color: rgba(94, 234, 212, 0.35);
+      background: rgba(94, 234, 212, 0.08);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .panel-title {
+      font-weight: 750;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .panel li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.12);
+      flex: 0 0 auto;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(94, 234, 212, 0.22);
+      background: var(--surface-2);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      position: relative;
+      padding: 22px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 72px 0 56px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 68px;
+        left: 16px;
+        right: 16px;
+        flex-direction: column;
+        background: rgba(10, 14, 22, 0.98);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px;
+        display: none;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#home">GearShift<span>Studio</span></a>
+
+      <button
+        class="menu-toggle"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        ☰
+      </button>
+
+      <nav id="nav">
+        <a href="#about">О студии</a>
+        <a href="#services">Услуги</a>
+        <a href="#process">Процесс</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <div>
+        <span class="badge">Соло-студия полного цикла</span>
+        <h1>
+          Переключаем идеи<br />
+          на <span>рабочую скорость</span>
+        </h1>
+        <p class="lead">
+          GearShift Studio — студия, занимающаяся разработкой сайтов, игр, а также движков. У нас есть собственный движок EnginGold3D,                                      
+          но он очень сырой на данный момент и находится на стадии прототипа, разработки
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Обсудить проект</a>
+          <a class="btn ghost" href="#services">Что мы умеем</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Основное направление студии">
+        <div class="panel-title">Фокус студии</div>
+        <ul>
+          <li><span class="dot"></span> Быстрые лендинги и корпоративные сайты</li>
+          <li><span class="dot"></span> Чистые интерфейсы и удобная структура</li>
+          <li><span class="dot"></span> Автоматизация небольших бизнес-процессов</li>
+          <li><span class="dot"></span> Поддержка и развитие после запуска</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Маленькая студия — большие шестерёнки</h2>
+          <p>
+            За GearShift Studio стоит один человек, который совмещает роли founder,
+            developer, director, secretary и accountant. Это не слабость, а формат:
+            меньше согласований, быстрее решения, больше ответственности за результат.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Прямолинейно</h3>
+            <p>
+              Без длинных цепочок менеджеров. Обсуждаем задачу, понимаем цель и делаем
+              продукт, который решает проблему, а не просто выглядит красиво.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Технично</h3>
+            <p>
+              Используем современные подходы: адаптивная вёрстка, понятная структура,
+              скорость загрузки, SEO-дружелюбность и удобство поддержки.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Практично</h3>
+            <p>
+              Сайт должен приносить заявки, продавать, информировать или экономить время.
+              Красота важна, но смысл важнее.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Услуги</h2>
+          <p>
+            Можно начать с одного лендинга, а потом вырасти в полноценный продукт,
+            портал или внутреннюю систему.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Сайты и лендинги</h3>
+            <p>
+              Одностраничные сайты, визитки, промо-страницы, страницы услуг и товаров.
+              Быстро, адаптивно, с нормальной структурой под SEO.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Интерфейсы и прототипы</h3>
+            <p>
+              Помогаем привести идею в понятный экран: навигация, формы, карточки,
+              личные кабинеты, мобильная версия и пользовательские сценарии.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Автоматизация</h3>
+            <p>
+              Формы заявок, отправка писем, интеграции с CRM, таблицами, ботами,
+              payment links и другими сервисами.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Поддержка</h3>
+            <p>
+              Обновления, исправления, мелкие доработки, мониторинг доступности
+              и консультации по развитию проекта.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Контент-структура</h3>
+            <p>
+              Помогаем собрать смыслы: заголовки, офферы, блоки преимуществ, FAQ,
+              тексты для главной и страниц услуг.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Запуск и деплой</h3>
+            <p>
+              Публикация на хостинг, подключение домена, базовая аналитика,
+              проверка форм и подготовка сайта к жизни в интернете.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как проходит работа</h2>
+          <p>
+            Просто, прозрачно и без лишней воды. Даже если студия состоит из одного
+            человека, процесс всё равно должен быть нормальным.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Бриф</h3>
+            <p>
+              Узнаём цель сайта, аудиторию, желаемый результат и ограничения по срокам.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Структура</h3>
+            <p>
+              Собираем блоки, навигацию, текстовую логику и понятный маршрут пользователя.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Разработка</h3>
+            <p>
+              Верстаем, программируем, адаптируем под мобильные устройства и проверяем детали.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Запуск</h3>
+            <p>
+              Публикуем сайт, подключаем домен, настраиваем формы и передаём доступы.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Контакты</h2>
+          <p>
+            Если хочешь обсудить сайт, доработку, идею или просто спросить «а такое вообще
+            можно сделать?» — пиши.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="dot"></span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:hello@gearshiftstudio.com">hello@gearshiftstudio.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="dot"></span>
+              <div>
+                <strong>Telegram</strong>
+                <a href="(скоро добавим возможно ТГК)" target="_blank" rel="noreferrer">
+                  @gearshiftstudio
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="dot"></span>
+              <div>
+                <strong>Формат работы</strong>
+                <div>Удалённо, по договорённости о сроках и бюджете</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Быстрая заявка</div>
+            <p class="note">
+              Пока форма работает через почту. Позже можно подключить Formspree, EmailJS,
+              Telegram-бота или свой backend.
+            </p>
+            <div class="actions" style="margin-top: 18px;">
+              <a
+                class="btn primary"
+                href="mailto:olegfomenkov6786@gmail.com?subject=Проект%20для%20GearShift%20Studio&body=Привет!%20Хочу%20обсудить%20сайт.%0A%0AКратко%20о%20задаче:"
+              >
+                Написать письмо
+              </a>
+              <a class="btn ghost" href="#home">Наверх</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> GearShift Studio</div>
+      <div>Сделано как соло-студия: быстро, аккуратно и с характером. Личный емейл: olegfomenkov6786@gmail.com (только по вопросам и сотрудничества и для идей от наших поользователей ;)) все права защищены</div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("nav");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
